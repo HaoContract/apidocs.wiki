@@ -3,7 +3,6 @@
 | 种类 | 请求URL | method | 描述 | 验证 |
 |----|----|----|----|----|
 |钱包|[/v2/wallets](#post-v2wallets-创建钱包地址)| POST | 创建钱包地址  | Y |
-|钱包|[/v2/wallets/batchCreate](#post-v2walletsbatchcreate-批量创建钱包地址)| POST | 批量创建钱包地址  | Y |
 |钱包|[/v2/wallets/show](#post-v2walletsshow-通过uuid获取地址信息)| POST | 通过uuid获取地址信息  | Y |
 |钱包|[/v1/wallets/deposits](#get-v1walletsdeposits-充值记录)| GET | 充值记录  | Y |
 |钱包|[/v1/wallets/withdraw](#post-v1walletswithdraw-提币)| POST | 提币  | Y |
@@ -12,11 +11,6 @@
 以下是接口描述的事例，请按照下列格式复制填写上述接口的具体描述信息：
 
 #### POST /v2/wallets 创建钱包地址
-
-注意
- - 钱包地址为异步生成，为增强用户体验，建议商户提前生成地址
- - 成功发送请求后，得到钱包地址唯一标识，即 uuid
- - 一定时间后(1分钟左右)，通过 uuid 获取具体地址
 
 请求参数：
 
@@ -34,6 +28,7 @@
 | name | true | string | 地址名称 |
 | desc | false | string | 地址描述 |
 | uuid | true | string | 地址唯一标识 |
+| address | true | string | 地址 |
 
 请求响应的数据范例
 ```
@@ -44,58 +39,13 @@
     "currency": "usdt",
     "name": "test",
     "desc": "test",
-    "uuid": "9868e024-c166-4839-afcf-4149383a94c0"
+    "uuid": "9868e024-c166-4839-afcf-4149383a94c0",
+    "address": "0xe61c1c1fac38007b938ba5a5e4d0fb4965b540a1",
   }
 }
 ```
-
-#### POST /v2/wallets/batchCreate 批量创建钱包地址
-
-注意
- - 钱包地址为异步生成，为增强用户体验，建议商户提前生成地址
- - 成功发送请求后，得到钱包地址唯一标识，即 uuid
- - 一定时间后(1分钟左右)，通过 uuid 获取具体地址
-
-请求参数：
-
-|参数名|Required|数据类型|描述|默认值|取值范围|
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| currency | true | string | 币种 | | usdt/eth/ttusdt/tt/pala
-| quantity | true | integer | 数量 | 100 | 100/200/500/1000
-
-响应数据：
-
-|参数名|Required|数据类型|描述|取值范围|
-| ---- | ---- | ---- | ---- | ---- |
-| currency | true | string | 币种 | | usdt/eth/ttusdt/tt/pala
-| quantity | true | integer | 数量 | 100 | 100/200/500/1000
-| uuid | true | array | uuid集合 |
-
-请求响应的数据范例
-```
-{
-  "code": 0,
-  "msg": "",
-  "data": {
-    "currency": "usdt",
-    "quantity": "100",
-    "uuid": [
-      "fb0b3f63-4b1a-48d2-a433-fc2058251790",
-      "58bad939-eaec-4a51-bad0-5480018cfb23",
-      ...
-      "25e4c10d-26cc-4e33-8f68-666aaae832db",
-      "9029bc1c-5bbf-4c2b-becb-7292829e0fc5"
-    ]
-  }
-}
-```
-
 
 #### POST /v2/wallets/show 通过uuid获取地址信息
-
-注意
- - 通过 uuid 可获取异步生成的地址
- - 若 address 为 null，则表示地址正在生成中，请稍后等待再次获取，直至成功获取地址
 
 请求参数：
 
@@ -111,7 +61,7 @@
 | name | true | string | 地址名称 |
 | desc | false | string | 地址描述 |
 | uuid | true | string | 地址唯一标识 |
-| address | true | null/string | 地址 |
+| address | true | string | 地址 |
 
 请求响应的数据范例
 ```
