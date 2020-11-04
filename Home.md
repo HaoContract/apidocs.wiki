@@ -12,13 +12,12 @@
 
 #### 注意：
  - 测试环境仅模拟生产环境运行逻辑，以便商户快速熟悉流程并接入
- - 测试环境不会生成地址，地址以空字符串形式展示，以免接入阶段用户误充值造成资产损失
+ - 测试环境不会执行任何交易，切记：不要充值任何资产，以免造成资产损失
 
 
 ## [API Reference](https://github.com/HaoContract/apidocs/wiki/API-Reference)
 
  - [创建钱包地址](https://github.com/HaoContract/apidocs/wiki/API-Reference#post-v2wallets-创建钱包地址)
- - [批量创建钱包地址](https://github.com/HaoContract/apidocs/wiki/API-Reference#post-v2walletsbatchcreate-批量创建钱包地址)
  - [通过uuid获取地址信息](https://github.com/HaoContract/apidocs/wiki/API-Reference#post-v2walletsshow-通过uuid获取地址信息)
  - [充值记录](https://github.com/HaoContract/apidocs/wiki/API-Reference#get-v1walletsdeposits-充值记录)
  - [提币](https://github.com/HaoContract/apidocs/wiki/API-Reference#post-v1walletswithdraw-提币)
